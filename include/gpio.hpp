@@ -14,6 +14,7 @@ public:
   GPIO(Port port, uint8_t pin, Mode mode);
   void set();
   void reset();
+  void toggle();
   bool read();
   void set_pupd(Pull pupd);
   void set_alt_func(uint8_t af);
