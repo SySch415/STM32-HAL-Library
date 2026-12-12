@@ -39,3 +39,10 @@ void hal::GPIO::set_alt_func(uint8_t af) {
     port_->AFRH |= (af << ((pin_ - 8) * 4));
   }
 }
+
+void hal::GPIO::toggle() {
+  if (port_->ODR & (1U << pin_))
+    reset();
+  else
+    set();
+}
